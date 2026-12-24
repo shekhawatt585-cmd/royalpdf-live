@@ -4,59 +4,30 @@
   <meta name="google-site-verification" content="R2qWFeDh3F0zPmPYdVYQNV_gARbO8DXKMHa4rUkgZXY" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Primary Google SEO Meta Tags -->
+
   <title>RoyalPDF Tools — Free JPG to PDF, PDF to Image &amp; Merge PDF Online</title>
   <meta name="description" content="RoyalPDF Tools is a free, fast, and 100% private browser-based PDF suite. Convert JPG to PDF, extract PDF pages to high-quality JPG/PNG images, and merge multiple PDFs effortlessly." />
-  <meta name="keywords" content="RoyalPDF Tools, RoyalPDF, JPG to PDF converter, PDF to Image, PDF to JPG, Merge PDF online, combine PDF files, free PDF tools" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Social Sharing Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="RoyalPDF Tools — Free JPG to PDF, PDF to Image &amp; Merge PDF" />
-  <meta property="og:description" content="Convert JPG to PDF, turn PDF pages into HD images, and merge multiple PDF files instantly in your browser with complete privacy." />
-  <meta property="og:site_name" content="RoyalPDF Tools" />
-
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Client-Side PDF & ZIP Libraries -->
-  <!-- 1. jsPDF for JPG to PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <!-- 2. pdf.js for PDF to Image rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <!-- 3. JSZip for downloading all PDF pages as a single ZIP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- 4. pdf-lib for Merging multiple PDF files -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             royal: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              600: '#4338ca',
-              700: '#3730a3',
-              800: '#312e81',
-              900: '#1e1b4b',
-            },
-            gold: {
-              300: '#fcd34d',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe',
+              600: '#4338ca', 700: '#3730a3', 800: '#312e81', 900: '#1e1b4b',
             }
           }
         }
@@ -64,545 +35,416 @@
     };
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-royal-100 selection:text-royal-800">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
-  <!-- Top Navigation Header with Royal Indigo & Gold Branding -->
   <header class="bg-royal-900 text-white border-b border-royal-800 sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      
-      <!-- Brand Logo & Name -->
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <!-- Royal Crown & Shield Logo -->
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 flex items-center justify-center text-royal-900 shadow-lg shadow-amber-500/25 shrink-0">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-xl tracking-tight text-white">
-                Royal<span class="text-amber-400">PDF</span> Tools
-              </span>
-              <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-royal-800 text-amber-300 border border-amber-400/30">
-                Free Suite
-              </span>
-            </div>
-            <p class="text-xs text-indigo-200 hidden sm:block">Fast, Private &amp; Browser-Based PDF Studio</p>
-          </div>
-        </div>
-
-        <!-- Privacy Badge (Mobile) -->
-        <div class="flex md:hidden items-center gap-1.5 text-xs text-amber-300 bg-royal-800/80 px-2.5 py-1 rounded-full border border-royal-700">
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          <span>100% Private</span>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 flex items-center justify-center text-royal-900 font-extrabold">R</div>
+        <div>
+          <span class="font-extrabold text-xl text-white">Royal<span class="text-amber-400">PDF</span> Tools</span>
+          <p class="text-xs text-indigo-200 hidden sm:block">Fast, Private &amp; Browser-Based PDF Studio</p>
         </div>
       </div>
 
-      <!-- Tool Switcher Tabs -->
-      <nav aria-label="PDF Tools Navigation" class="flex items-center bg-royal-800/90 p-1 rounded-2xl border border-royal-700/80 overflow-x-auto">
-        <button 
-          type="button" 
-          data-tab="jpg2pdf" 
-          class="tool-tab-btn flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-amber-400 text-royal-900 shadow-sm whitespace-nowrap"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-          JPG to PDF
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="pdf2img" 
-          class="tool-tab-btn flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-indigo-100 hover:text-white hover:bg-royal-700/60 whitespace-nowrap"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-          </svg>
-          PDF to Image
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="mergepdf" 
-          class="tool-tab-btn flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer text-indigo-100 hover:text-white hover:bg-royal-700/60 whitespace-nowrap"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
-          </svg>
-          Merge PDF
-        </button>
+      <nav class="flex items-center bg-royal-800/90 p-1 rounded-2xl border border-royal-700/80 overflow-x-auto">
+        <button type="button" data-tab="jpg2pdf" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer">JPG to PDF</button>
+        <button type="button" data-tab="pdf2img" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">PDF to Image</button>
+        <button type="button" data-tab="mergepdf" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">Merge PDF</button>
       </nav>
-
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
-
-    <!-- ========================================================= -->
-    <!-- TOOL 1: JPG TO PDF CONVERTER                              -->
-    <!-- ========================================================= -->
+    <!-- TOOL 1: JPG TO PDF -->
     <section id="panel-jpg2pdf" class="tool-panel space-y-6">
-      
-      <!-- 1-2-3 Easy Step Guide -->
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200/90 shadow-sm px-4 py-3.5">
-        <div class="grid grid-cols-3 gap-2 text-center sm:text-left">
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-royal-700 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">Select Photos</span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-2 border-x border-slate-100 px-1">
-            <span class="w-7 h-7 rounded-full bg-royal-700 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">Order &amp; Layout</span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-amber-400 text-royal-900 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">Download PDF</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero & Upload Dropzone (Shown when no images are added yet) -->
       <div id="jpgHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
         <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-royal-900 tracking-tight mb-2.5">
-            Convert JPG Images to PDF in Seconds
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600">
-            Upload your photos, arrange page sequence, choose orientation &amp; margins, and download your polished PDF instantly.
-          </p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-royal-900 mb-2.5">Convert JPG Images to PDF in Seconds</h1>
+          <p class="text-sm sm:text-base text-slate-600">Upload photos, reorder pages, choose layout, and download PDF.</p>
         </div>
 
-        <div 
-          id="jpgDropZone" 
-          class="group bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
-        >
-          <input type="file" id="jpgFileInput" accept="image/jpeg, image/jpg, image/png" multiple class="hidden" />
-          
-          <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-royal-50 text-royal-700 flex items-center justify-center group-hover:scale-105 transition-transform border border-royal-100">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-
-          <button 
-            type="button" 
-            id="jpgSelectBtn"
-            class="inline-flex items-center justify-center gap-2.5 bg-royal-700 hover:bg-royal-800 active:bg-royal-900 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-royal-700/25 transition-all cursor-pointer"
-          >
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            Select JPG Images
+        <div id="jpgDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer shadow-sm">
+          <input type="file" id="jpgFileInput" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
+          <button type="button" id="jpgSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg cursor-pointer">
+            + Select JPG Images
           </button>
-
-          <p class="mt-4 text-xs sm:text-sm text-slate-500">
-            or drag and drop JPG / JPEG / PNG files here
-          </p>
+          <p class="mt-4 text-xs sm:text-sm text-slate-500">or drag and drop JPG / JPEG / PNG files here</p>
         </div>
       </div>
 
-      <!-- Active JPG Workspace -->
       <div id="jpgEditorWorkspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left: Image Thumbnails Grid -->
         <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               <h2 class="font-bold text-royal-900 text-lg">Your Pages</h2>
               <span id="jpgCountBadge" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-royal-100 text-royal-800">0</span>
-              <span class="hidden sm:inline text-xs text-slate-400">• Drag cards or use arrows to reorder</span>
             </div>
-
             <div class="flex items-center gap-2">
-              <button 
-                type="button" 
-                id="jpgAddMoreBtn"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-royal-50 hover:bg-royal-100 text-royal-700 transition-colors cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                Add More
-              </button>
-              <button 
-                type="button" 
-                id="jpgClearAllBtn"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-              >
-                Clear All
-              </button>
+              <button type="button" id="jpgAddMoreBtn" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-royal-50 text-royal-700 cursor-pointer">+ Add More</button>
+              <button type="button" id="jpgClearAllBtn" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-500 hover:text-rose-600 cursor-pointer">Clear All</button>
             </div>
           </div>
-
-          <div id="jpgImageGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            <!-- Image cards rendered here -->
-          </div>
+          <div id="jpgImageGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
         </div>
 
-        <!-- Right: Visual Settings & Download Card -->
-        <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:sticky lg:top-24 space-y-5">
-          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
-            <div>
-              <h2 class="text-lg font-bold text-royal-900">PDF Options</h2>
-              <p class="text-xs text-slate-500">Tap cards below to customize</p>
-            </div>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+          <h2 class="text-lg font-bold text-royal-900 border-b border-slate-100 pb-3">PDF Options</h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-orientation="portrait" class="jpg-orientation-btn p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm cursor-pointer">Portrait</button>
+            <button type="button" data-orientation="landscape" class="jpg-orientation-btn p-3 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm cursor-pointer">Landscape</button>
           </div>
 
-          <!-- Orientation Option Cards -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Orientation</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button 
-                type="button" 
-                data-orientation="portrait"
-                class="jpg-orientation-btn flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm transition-all cursor-pointer"
-              >
-                <span class="w-5 h-7 border-2 border-current rounded-sm block"></span>
-                Portrait
-              </button>
-              <button 
-                type="button" 
-                data-orientation="landscape"
-                class="jpg-orientation-btn flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 font-semibold text-sm transition-all cursor-pointer"
-              >
-                <span class="w-7 h-5 border-2 border-current rounded-sm block my-1"></span>
-                Landscape
-              </button>
-            </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-pagesize="a4" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer">A4</button>
+            <button type="button" data-pagesize="letter" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Letter</button>
+            <button type="button" data-pagesize="fit" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Fit Image</button>
           </div>
 
-          <!-- Page Size Option Cards -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Page Size</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button 
-                type="button" 
-                data-pagesize="a4"
-                class="jpg-pagesize-btn py-2.5 px-2 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold transition-all cursor-pointer"
-              >
-                A4
-                <span class="block font-normal text-[10px] opacity-80">Standard</span>
-              </button>
-              <button 
-                type="button" 
-                data-pagesize="letter"
-                class="jpg-pagesize-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 text-xs font-bold transition-all cursor-pointer"
-              >
-                Letter
-                <span class="block font-normal text-[10px] opacity-80">US Size</span>
-              </button>
-              <button 
-                type="button" 
-                data-pagesize="fit"
-                class="jpg-pagesize-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 text-xs font-bold transition-all cursor-pointer"
-              >
-                Fit Image
-                <span class="block font-normal text-[10px] opacity-80">Original</span>
-              </button>
-            </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-margin="0" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer">0 mm</button>
+            <button type="button" data-margin="10" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">10 mm</button>
+            <button type="button" data-margin="20" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">20 mm</button>
           </div>
 
-          <!-- Page Margin Option Cards -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">3. Page Margin</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button 
-                type="button" 
-                data-margin="0"
-                class="jpg-margin-btn py-2.5 px-2 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold transition-all cursor-pointer"
-              >
-                No Margin
-                <span class="block font-normal text-[10px] opacity-80">0 mm</span>
-              </button>
-              <button 
-                type="button" 
-                data-margin="10"
-                class="jpg-margin-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 text-xs font-bold transition-all cursor-pointer"
-              >
-                Small
-                <span class="block font-normal text-[10px] opacity-80">10 mm</span>
-              </button>
-              <button 
-                type="button" 
-                data-margin="20"
-                class="jpg-margin-btn py-2.5 px-2 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 text-xs font-bold transition-all cursor-pointer"
-              >
-                Wide
-                <span class="block font-normal text-[10px] opacity-80">20 mm</span>
-              </button>
-            </div>
-          </div>
+          <input type="text" id="jpgFilenameInput" value="RoyalPDF-Document" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
 
-          <!-- Output Filename -->
-          <div>
-            <label for="jpgFilenameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">File Name</label>
-            <div class="relative flex items-center">
-              <input 
-                type="text" 
-                id="jpgFilenameInput" 
-                value="RoyalPDF-Document"
-                class="w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-12 py-2.5 text-sm font-semibold text-slate-800 focus:border-royal-600 focus:outline-none focus:ring-2 focus:ring-royal-600/20"
-              />
-              <span class="absolute right-3.5 text-xs font-bold text-slate-400">.pdf</span>
-            </div>
-          </div>
-
-          <!-- Convert Button -->
-          <button 
-            type="button" 
-            id="jpgConvertBtn"
-            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-royal-700 to-royal-800 hover:from-royal-800 hover:to-royal-900 text-white font-extrabold text-base shadow-lg shadow-royal-800/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60"
-          >
+          <button type="button" id="jpgConvertBtn" class="w-full py-4 px-6 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold text-base cursor-pointer">
             <span id="jpgConvertBtnText">Convert &amp; Download PDF</span>
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
           </button>
         </aside>
-
       </div>
     </section>
 
-
-    <!-- ========================================================= -->
-    <!-- TOOL 2: PDF TO IMAGE CONVERTER                            -->
-    <!-- ========================================================= -->
+    <!-- TOOL 2: PDF TO IMAGE -->
     <section id="panel-pdf2img" class="tool-panel hidden space-y-6">
-      
-      <!-- Hero & Upload Dropzone -->
       <div id="p2iHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-900 tracking-tight mb-2.5">
-            Convert PDF Pages to High-Quality Images
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600">
-            Extract every page of your PDF as crisp JPG or PNG images. Download individual pages or all pages together in a ZIP file.
-          </p>
-        </div>
-
-        <div 
-          id="p2iDropZone" 
-          class="group bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
-        >
+        <h2 class="text-3xl font-extrabold text-royal-900">Convert PDF Pages to Images</h2>
+        <div id="p2iDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer">
           <input type="file" id="p2iFileInput" accept="application/pdf" class="hidden" />
-          
-          <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform border border-amber-200/70">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-
-          <button 
-            type="button" 
-            id="p2iSelectBtn"
-            class="inline-flex items-center justify-center gap-2.5 bg-royal-700 hover:bg-royal-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-royal-700/25 transition-all cursor-pointer"
-          >
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            Select PDF File
-          </button>
-
-          <p class="mt-4 text-xs sm:text-sm text-slate-500">
-            or drop a PDF document anywhere here
-          </p>
+          <button type="button" id="p2iSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF File</button>
         </div>
       </div>
 
-      <!-- Loading Indicator while rendering PDF pages -->
-      <div id="p2iLoadingState" class="hidden max-w-md mx-auto bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-sm">
-        <div class="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-royal-100 border-t-royal-700 animate-spin"></div>
-        <h3 class="font-bold text-royal-900 text-lg">Rendering PDF Pages...</h3>
-        <p id="p2iLoadingProgress" class="text-sm text-slate-500 mt-1">Preparing high-resolution previews</p>
+      <div id="p2iLoadingState" class="hidden max-w-md mx-auto bg-white rounded-3xl border p-8 text-center">
+        <p id="p2iLoadingProgress" class="font-bold text-royal-900">Rendering PDF Pages...</p>
       </div>
 
-      <!-- Active PDF to Image Workspace -->
       <div id="p2iWorkspace" class="hidden space-y-6">
-        <!-- Top Control Bar -->
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-royal-50 text-royal-700 flex items-center justify-center font-extrabold text-sm shrink-0">
-              PDF
-            </div>
-            <div class="min-w-0">
-              <h3 id="p2iFileName" class="font-bold text-royal-900 truncate max-w-xs sm:max-w-md">document.pdf</h3>
-              <p id="p2iPageCountText" class="text-xs text-slate-500">0 pages extracted</p>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <!-- Format Selector -->
-            <div class="flex items-center bg-slate-100 p-1 rounded-xl">
-              <button type="button" data-p2i-format="jpeg" class="p2i-format-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-royal-800 shadow-sm cursor-pointer">JPG</button>
-              <button type="button" data-p2i-format="png" class="p2i-format-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">PNG</button>
-            </div>
-
-            <!-- Quality Selector -->
-            <div class="flex items-center bg-slate-100 p-1 rounded-xl">
-              <button type="button" data-p2i-quality="1.5" class="p2i-quality-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Standard</button>
-              <button type="button" data-p2i-quality="2.5" class="p2i-quality-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-royal-800 shadow-sm cursor-pointer">High HD</button>
-            </div>
-
-            <!-- Download All as ZIP -->
-            <button 
-              type="button" 
-              id="p2iDownloadZipBtn"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-royal-700 to-royal-800 hover:from-royal-800 hover:to-royal-900 text-white text-sm font-bold shadow-md shadow-royal-800/20 cursor-pointer"
-            >
-              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download All (ZIP)
-            </button>
-
-            <!-- Upload Different PDF -->
-            <button 
-              type="button" 
-              id="p2iResetBtn"
-              class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
-            >
-              New PDF
-            </button>
-          </div>
-        </div>
-
-        <!-- Rendered Pages Grid -->
-        <div id="p2iPagesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-          <!-- Page preview cards injected here -->
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ========================================================= -->
-    <!-- TOOL 3: MERGE PDF FILES                                   -->
-    <!-- ========================================================= -->
-    <section id="panel-mergepdf" class="tool-panel hidden space-y-6">
-      
-      <!-- Hero & Upload Dropzone -->
-      <div id="mergeHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
-        <div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-900 tracking-tight mb-2.5">
-            Merge Multiple PDF Files into One
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600">
-            Combine two or more PDF documents in the exact order you want. Fast, clean, and completely secure on your device.
-          </p>
-        </div>
-
-        <div 
-          id="mergeDropZone" 
-          class="group bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
-        >
-          <input type="file" id="mergeFileInput" accept="application/pdf" multiple class="hidden" />
-          
-          <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-royal-50 text-royal-700 flex items-center justify-center group-hover:scale-105 transition-transform border border-royal-100">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
-            </svg>
-          </div>
-
-          <button 
-            type="button" 
-            id="mergeSelectBtn"
-            class="inline-flex items-center justify-center gap-2.5 bg-royal-700 hover:bg-royal-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg shadow-royal-700/25 transition-all cursor-pointer"
-          >
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-            Select PDF Files
-          </button>
-
-          <p class="mt-4 text-xs sm:text-sm text-slate-500">
-            Select multiple PDF files to combine them
-          </p>
-        </div>
-      </div>
-
-      <!-- Active Merge Workspace -->
-      <div id="mergeWorkspace" class="hidden max-w-4xl mx-auto grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left: Ordered List of PDFs -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <h3 class="font-bold text-royal-900 text-lg">PDF Queue</h3>
-              <span id="mergeFileCountBadge" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-royal-100 text-royal-800">0</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button 
-                type="button" 
-                id="mergeAddMoreBtn"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-50 hover:bg-royal-100 text-royal-700 cursor-pointer"
-              >
-                + Add PDFs
-              </button>
-              <button 
-                type="button" 
-                id="mergeClearBtn"
-                class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
-              >
-                Clear
-              </button>
-            </div>
-          </div>
-
-          <div id="mergeFileList" class="space-y-3">
-            <!-- PDF queue items injected here -->
-          </div>
-        </div>
-
-        <!-- Right: Summary & Merge Action -->
-        <aside class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="text-lg font-bold text-royal-900">Merge Summary</h3>
-            <p class="text-xs text-slate-500">Arrange files on the left in desired sequence</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-center">
-              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Total Files</span>
-              <span id="mergeSummaryFiles" class="text-2xl font-extrabold text-royal-900 mt-0.5 block">0</span>
-            </div>
-            <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 text-center">
-              <span class="block text-xs font-bold uppercase tracking-wider text-amber-700">Total Pages</span>
-              <span id="mergeSummaryPages" class="text-2xl font-extrabold text-royal-900 mt-0.5 block">0</span>
-            </div>
-          </div>
-
+        <div class="bg-white rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <label for="mergeFilenameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Merged File Name</label>
-            <div class="relative flex items-center">
-              <input 
-                type="text" 
-                id="mergeFilenameInput" 
-                value="RoyalPDF-Merged"
-                class="w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-12 py-2.5 text-sm font-semibold text-slate-800 focus:border-royal-600 focus:outline-none focus:ring-2 focus:ring-royal-600/20"
-              />
-              <span class="absolute right-3.5 text-xs font-bold text-slate-400">.pdf</span>
-            </div>
+            <h3 id="p2iFileName" class="font-bold text-royal-900">document.pdf</h3>
+            <p id="p2iPageCountText" class="text-xs text-slate-500">0 pages</p>
           </div>
-
-          <button 
-            type="button" 
-            id="mergeExecuteBtn"
-            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-royal-700 to-royal-800 hover:from-royal-800 hover:to-royal-900 text-white font-extrabold text-base shadow-lg shadow-royal-800/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60"
-          >
-            <span id="mergeExecuteBtnText">Merge &amp; Download PDF</span>
-          </button>
-        </aside>
-
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="p2iDownloadZipBtn" class="px-5 py-2.5 rounded-xl bg-royal-700 text-white text-sm font-bold cursor-pointer">Download All (ZIP)</button>
+            <button type="button" id="p2iResetBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 cursor-pointer">New PDF</button>
+          </div>
+        </div>
+        <div id="p2iPagesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
+    <!-- TOOL 3: MERGE PDF -->
+    <section id="panel-mergepdf" class="tool-panel hidden space-y-6">
+      <div id="mergeHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
+        <h2 class="text-3xl font-extrabold text-royal-900">Merge Multiple PDF Files into One</h2>
+        <div id="mergeDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer">
+          <input type="file" id="mergeFileInput" accept="application/pdf" multiple class="hidden" />
+          <button type="button" id="mergeSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF Files</button>
+        </div>
+      </div>
+
+      <div id="mergeWorkspace" class="hidden max-w-4xl mx-auto grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-3xl border p-5 space-y-3">
+          <div class="flex justify-between items-center pb-3 border-b">
+            <h3 class="font-bold text-royal-900">PDF Queue <span id="mergeFileCountBadge" class="ml-1 text-xs bg-royal-100 px-2 py-0.5 rounded-full">0</span></h3>
+            <div class="flex gap-2">
+              <button type="button" id="mergeAddMoreBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-royal-50 text-royal-700 cursor-pointer">+ Add PDFs</button>
+              <button type="button" id="mergeClearBtn" class="px-3 py-1.5 rounded-xl text-xs text-slate-500 cursor-pointer">Clear</button>
+            </div>
+          </div>
+          <div id="mergeFileList" class="space-y-2"></div>
+        </div>
+
+        <aside class="lg:col-span-5 bg-white rounded-3xl border p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="bg-slate-50 rounded-2xl p-3"><span class="text-xs text-slate-400 block">Files</span><strong id="mergeSummaryFiles" class="text-xl">0</strong></div>
+            <div class="bg-amber-50 rounded-2xl p-3"><span class="text-xs text-amber-700 block">Pages</span><strong id="mergeSummaryPages" class="text-xl">0</strong></div>
+          </div>
+          <input type="text" id="mergeFilenameInput" value="RoyalPDF-Merged" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+          <button type="button" id="mergeExecuteBtn" class="w-full py-4 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold cursor-pointer">Merge &amp; Download PDF</button>
+        </aside>
+      </div>
+    </section>
   </main>
 
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Tabs
+    document.querySelectorAll('.tool-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tool-tab-btn').forEach((b) => {
+          b.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer';
+        });
+        btn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer';
+        document.querySelectorAll('.tool-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById('panel-' + tab)?.classList.remove('hidden');
+      });
+    });
+
+    // Helper: wire dropzone + button + input cleanly without double-triggering
+    function wirePicker(dropZoneId, btnId, inputId, onFiles) {
+      const zone = document.getElementById(dropZoneId);
+      const btn = document.getElementById(btnId);
+      const input = document.getElementById(inputId);
+      if (!zone || !btn || !input) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        input.click();
+      });
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('border-royal-600'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('border-royal-600'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('border-royal-600');
+        if (e.dataTransfer?.files?.length) onFiles(Array.from(e.dataTransfer.files));
+      });
+      input.addEventListener('change', () => {
+        if (input.files?.length) onFiles(Array.from(input.files));
+        input.value = '';
+      });
+    }
+
+    // 1. JPG TO PDF
+    const jpgState = { items: [], orientation: 'portrait', pageSize: 'a4', margin: 0 };
+
+    function renderJpgGrid() {
+      const hero = document.getElementById('jpgHeroSection');
+      const ws = document.getElementById('jpgEditorWorkspace');
+      const grid = document.getElementById('jpgImageGrid');
+      const badge = document.getElementById('jpgCountBadge');
+      badge.textContent = String(jpgState.items.length);
+
+      if (!jpgState.items.length) {
+        hero.classList.remove('hidden');
+        ws.classList.add('hidden');
+        ws.classList.remove('grid');
+        return;
+      }
+      hero.classList.add('hidden');
+      ws.classList.remove('hidden');
+      ws.classList.add('grid');
+
+      grid.innerHTML = jpgState.items.map((item, idx) => `
+        <div class="border rounded-2xl p-2 bg-slate-50 flex flex-col gap-2">
+          <img src="${item.url}" alt="${item.file.name}" class="w-full h-32 object-cover rounded-xl bg-white" />
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-700">#${idx + 1}</span>
+            <div class="flex gap-1">
+              <button type="button" onclick="moveJpg(${idx}, -1)" class="px-1.5 py-0.5 bg-white border rounded cursor-pointer">↑</button>
+              <button type="button" onclick="moveJpg(${idx}, 1)" class="px-1.5 py-0.5 bg-white border rounded cursor-pointer">↓</button>
+              <button type="button" onclick="removeJpg(${idx})" class="px-1.5 py-0.5 bg-rose-50 text-rose-600 border border-rose-200 rounded cursor-pointer">×</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.moveJpg = (i, delta) => {
+      const j = i + delta;
+      if (j < 0 || j >= jpgState.items.length) return;
+      [jpgState.items[i], jpgState.items[j]] = [jpgState.items[j], jpgState.items[i]];
+      renderJpgGrid();
+    };
+    window.removeJpg = (i) => {
+      URL.revokeObjectURL(jpgState.items[i].url);
+      jpgState.items.splice(i, 1);
+      renderJpgGrid();
+    };
+
+    function addJpgFiles(files) {
+      const imgs = files.filter((f) => f.type.startsWith('image/'));
+      imgs.forEach((file) => jpgState.items.push({ file, url: URL.createObjectURL(file) }));
+      renderJpgGrid();
+    }
+
+    wirePicker('jpgDropZone', 'jpgSelectBtn', 'jpgFileInput', addJpgFiles);
+    document.getElementById('jpgAddMoreBtn')?.addEventListener('click', () => document.getElementById('jpgFileInput')?.click());
+    document.getElementById('jpgClearAllBtn')?.addEventListener('click', () => {
+      jpgState.items.forEach((x) => URL.revokeObjectURL(x.url));
+      jpgState.items = [];
+      renderJpgGrid();
+    });
+
+    document.querySelectorAll('.jpg-orientation-btn').forEach((b) => b.addEventListener('click', () => {
+      jpgState.orientation = b.dataset.orientation;
+      document.querySelectorAll('.jpg-orientation-btn').forEach((x) => x.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm cursor-pointer');
+      b.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm cursor-pointer';
+    }));
+
+    document.querySelectorAll('.jpg-pagesize-btn').forEach((b) => b.addEventListener('click', () => {
+      jpgState.pageSize = b.dataset.pagesize;
+      document.querySelectorAll('.jpg-pagesize-btn').forEach((x) => x.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer');
+      b.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer';
+    }));
+
+    document.querySelectorAll('.jpg-margin-btn').forEach((b) => b.addEventListener('click', () => {
+      jpgState.margin = Number(b.dataset.margin);
+      document.querySelectorAll('.jpg-margin-btn').forEach((x) => x.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer');
+      b.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer';
+    }));
+
+    document.getElementById('jpgConvertBtn')?.addEventListener('click', async () => {
+      if (!jpgState.items.length || !window.jspdf?.jsPDF) return;
+      const { jsPDF } = window.jspdf;
+      let doc = null;
+
+      for (let i = 0; i < jpgState.items.length; i++) {
+        const img = await new Promise((res, rej) => {
+          const el = new Image();
+          el.onload = () => res(el);
+          el.onerror = rej;
+          el.src = jpgState.items[i].url;
+        });
+
+        const fmt = jpgState.pageSize === 'fit' ? [img.width * 0.264583, img.height * 0.264583] : jpgState.pageSize;
+        if (!doc) doc = new jsPDF({ orientation: jpgState.orientation, unit: 'mm', format: fmt });
+        else doc.addPage(fmt, jpgState.orientation);
+
+        const pw = doc.internal.pageSize.getWidth();
+        const ph = doc.internal.pageSize.getHeight();
+        const m = jpgState.pageSize === 'fit' ? 0 : jpgState.margin;
+        const maxW = Math.max(10, pw - m * 2);
+        const maxH = Math.max(10, ph - m * 2);
+        const ratio = Math.min(maxW / img.width, maxH / img.height);
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        const x = (pw - w) / 2;
+        const y = (ph - h) / 2;
+        doc.addImage(img, 'JPEG', x, y, w, h);
+      }
+
+      const name = (document.getElementById('jpgFilenameInput')?.value || 'RoyalPDF-Document').trim();
+      doc.save(name.endsWith('.pdf') ? name : name + '.pdf');
+    });
+
+    // 2. PDF TO IMAGE
+    const p2iState = { pages: [], fileName: 'document.pdf' };
+    async function handlePdfToImg(files) {
+      const file = files[0];
+      if (!file || !window.pdfjsLib) return;
+      p2iState.fileName = file.name.replace(/\.pdf$/i, '');
+      document.getElementById('p2iHeroSection').classList.add('hidden');
+      document.getElementById('p2iLoadingState').classList.remove('hidden');
+      document.getElementById('p2iWorkspace').classList.add('hidden');
+
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      p2iState.pages = [];
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        document.getElementById('p2iLoadingProgress').textContent = `Rendering page ${p} of ${pdf.numPages}...`;
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 2 });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        p2iState.pages.push({ pageNum: p, dataUrl: canvas.toDataURL('image/jpeg', 0.92) });
+      }
+
+      document.getElementById('p2iLoadingState').classList.add('hidden');
+      document.getElementById('p2iWorkspace').classList.remove('hidden');
+      document.getElementById('p2iFileName').textContent = file.name;
+      document.getElementById('p2iPageCountText').textContent = `${p2iState.pages.length} pages extracted`;
+      document.getElementById('p2iPagesGrid').innerHTML = p2iState.pages.map((pg) => `
+        <div class="bg-white border rounded-2xl p-3 space-y-2">
+          <img src="${pg.dataUrl}" class="w-full h-44 object-contain rounded-xl bg-slate-50" />
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold">Page ${pg.pageNum}</span>
+            <a href="${pg.dataUrl}" download="${p2iState.fileName}-page-${pg.pageNum}.jpg" class="px-3 py-1 rounded-lg bg-royal-700 text-white font-bold">Download</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    wirePicker('p2iDropZone', 'p2iSelectBtn', 'p2iFileInput', handlePdfToImg);
+    document.getElementById('p2iResetBtn')?.addEventListener('click', () => {
+      document.getElementById('p2iWorkspace').classList.add('hidden');
+      document.getElementById('p2iHeroSection').classList.remove('hidden');
+    });
+    document.getElementById('p2iDownloadZipBtn')?.addEventListener('click', async () => {
+      if (!p2iState.pages.length || !window.JSZip) return;
+      const zip = new JSZip();
+      p2iState.pages.forEach((pg) => zip.file(`${p2iState.fileName}-page-${pg.pageNum}.jpg`, pg.dataUrl.split(',')[1], { base64: true }));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${p2iState.fileName}-pages.zip`;
+      a.click();
+    });
+
+    // 3. MERGE PDF
+    const mergeState = { files: [] };
+    async function renderMergeQueue() {
+      const hero = document.getElementById('mergeHeroSection');
+      const ws = document.getElementById('mergeWorkspace');
+      if (!mergeState.files.length) {
+        hero.classList.remove('hidden');
+        ws.classList.add('hidden');
+        ws.classList.remove('grid');
+        return;
+      }
+      hero.classList.add('hidden');
+      ws.classList.remove('hidden');
+      ws.classList.add('grid');
+
+      document.getElementById('mergeFileCountBadge').textContent = String(mergeState.files.length);
+      document.getElementById('mergeSummaryFiles').textContent = String(mergeState.files.length);
+      document.getElementById('mergeSummaryPages').textContent = String(mergeState.files.reduce((s, f) => s + f.pages, 0));
+      document.getElementById('mergeFileList').innerHTML = mergeState.files.map((item, i) => `
+        <div class="flex items-center justify-between border rounded-xl p-3 text-sm">
+          <span class="truncate font-semibold">${i + 1}. ${item.file.name} (${item.pages}p)</span>
+          <button type="button" onclick="removeMerge(${i})" class="text-rose-600 font-bold cursor-pointer">×</button>
+        </div>
+      `).join('');
+    }
+    window.removeMerge = (i) => { mergeState.files.splice(i, 1); renderMergeQueue(); };
+
+    async function addMergeFiles(files) {
+      if (!window.PDFLib) return;
+      for (const file of files.filter((f) => f.type === 'application/pdf')) {
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+        mergeState.files.push({ file, bytes, pages: pdf.getPageCount() });
+      }
+      renderMergeQueue();
+    }
+    wirePicker('mergeDropZone', 'mergeSelectBtn', 'mergeFileInput', addMergeFiles);
+    document.getElementById('mergeAddMoreBtn')?.addEventListener('click', () => document.getElementById('mergeFileInput')?.click());
+    document.getElementById('mergeClearBtn')?.addEventListener('click', () => { mergeState.files = []; renderMergeQueue(); });
+    document.getElementById('mergeExecuteBtn')?.addEventListener('click', async () => {
+      if (!mergeState.files.length || !window.PDFLib) return;
+      const merged = await PDFLib.PDFDocument.create();
+      for (const item of mergeState.files) {
+        const src = await PDFLib.PDFDocument.load(item.bytes);
+        const copied = await merged.copyPages(src, src.getPageIndices());
+        copied.forEach((pg) => merged.addPage(pg));
+      }
+      const out = await merged.save();
+      const blob = new Blob([out], { type: 'application/pdf' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const name = (document.getElementById('mergeFilenameInput')?.value || 'RoyalPDF-Merged').trim();
+      a.download = name.endsWith('.pdf') ? name : name + '.pdf';
+      a.click();
+    });
+  </script>
 </body>
 </html>
