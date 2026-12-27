@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>RoyalPDF Tools — Free JPG to PDF, PDF to Image &amp; Merge PDF Online</title>
-  <meta name="description" content="RoyalPDF Tools is a free, fast, and 100% private browser-based PDF suite. Convert JPG to PDF, extract PDF pages to high-quality JPG/PNG images, and merge multiple PDFs effortlessly." />
+  <meta name="description" content="RoyalPDF Tools is a free, fast, and 100% private browser-based PDF suite. Convert JPG to PDF, extract PDF pages to images, merge, split, rotate, watermark, and compress PDFs." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://shekhawatt585-cmd.github.io/royalpdf-live/" />
   <meta property="og:type" content="website" />
@@ -41,25 +41,205 @@
       }
     };
   </script>
-  <link rel="icon" type="image/png" href="./favicon.png" />
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
-  <header class="bg-royal-900 text-white border-b border-royal-800 sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div class="flex items-center gap-3">
+  <header class="bg-royal-900 text-white border-b border-royal-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <button type="button" data-tab="jpg2pdf" class="tool-tab-trigger flex items-center gap-3 text-left cursor-pointer">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 flex items-center justify-center text-royal-900 font-extrabold">R</div>
         <div>
           <span class="font-extrabold text-xl text-white">Royal<span class="text-amber-400">PDF</span> Tools</span>
-          <p class="text-xs text-indigo-200 hidden sm:block">Fast, Private &amp; Browser-Based PDF Studio</p>
+          <p id="brandTagline" class="text-xs text-indigo-200 hidden sm:block">Fast, Private &amp; Browser-Based PDF Studio</p>
+        </div>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="flex flex-wrap items-center gap-1 bg-royal-800/90 p-1 rounded-2xl border border-royal-700/80">
+          <button type="button" data-tab="mergepdf" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">Merge PDF</button>
+          <button type="button" data-tab="splitpdf" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">Split PDF</button>
+          <button type="button" data-tab="compresspdf" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">Compress PDF</button>
+
+          <div class="relative group">
+            <button type="button" data-tab="jpg2pdf" class="tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer">
+              Convert PDF ▾
+            </button>
+            <div class="hidden group-hover:block focus-within:block absolute right-0 mt-1 w-52 bg-royal-900 border border-royal-700 rounded-2xl shadow-xl p-1.5 z-50">
+              <button type="button" data-tab="jpg2pdf" class="tool-tab-trigger w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-indigo-100 hover:bg-royal-800 cursor-pointer flex items-center gap-2">
+                <span class="mega-icon" data-icon="jpg"></span>JPG to PDF
+              </button>
+              <button type="button" data-tab="pdf2img" class="tool-tab-trigger w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-indigo-100 hover:bg-royal-800 cursor-pointer flex items-center gap-2">
+                <span class="mega-icon" data-icon="img"></span>PDF to JPG
+              </button>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <button type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">
+              All PDF Tools ▾
+            </button>
+            <div class="hidden group-hover:block focus-within:block fixed left-1/2 -translate-x-1/2 top-[68px] w-[min(96vw,1040px)] bg-white text-slate-800 border border-slate-200 rounded-3xl shadow-2xl p-6 z-50">
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-royal-900 mb-2">Organize PDF</p>
+                  <ul class="space-y-1.5 text-slate-600">
+                    <li><button type="button" data-tab="mergepdf" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="merge"></span>Merge PDF</button></li>
+                    <li><button type="button" data-tab="splitpdf" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="split"></span>Split PDF</button></li>
+                    <li><button type="button" data-tool="remove-pages" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="remove"></span>Remove pages</button></li>
+                    <li><button type="button" data-tool="extract-pages" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="extract"></span>Extract pages</button></li>
+                    <li><button type="button" data-tool="organize-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="organize"></span>Organize PDF</button></li>
+                    <li><button type="button" data-tab="jpg2pdf" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="scan"></span>Scan to PDF</button></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-royal-900 mb-2">Optimize &amp; Convert</p>
+                  <ul class="space-y-1.5 text-slate-600">
+                    <li><button type="button" data-tab="compresspdf" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="compress"></span>Compress PDF</button></li>
+                    <li><button type="button" data-tool="repair-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="repair"></span>Repair PDF</button></li>
+                    <li><button type="button" data-tab="jpg2pdf" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="jpg"></span>JPG to PDF</button></li>
+                    <li><button type="button" data-tab="pdf2img" class="tool-tab-trigger flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="img"></span>PDF to JPG</button></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-royal-900 mb-2">Edit PDF</p>
+                  <ul class="space-y-1.5 text-slate-600">
+                    <li><button type="button" data-tool="rotate-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="rotate"></span>Rotate PDF</button></li>
+                    <li><button type="button" data-tool="add-page-numbers" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="number"></span>Add page numbers</button></li>
+                    <li><button type="button" data-tool="add-watermark" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="watermark"></span>Add watermark</button></li>
+                    <li><button type="button" data-tool="edit-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="edit"></span>Edit PDF</button></li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-royal-900 mb-2">PDF Security</p>
+                  <ul class="space-y-1.5 text-slate-600">
+                    <li><button type="button" data-tool="unlock-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="unlock"></span>Unlock PDF</button></li>
+                    <li><button type="button" data-tool="sign-pdf" class="mega-tool-btn flex items-center gap-2 hover:text-royal-700 font-medium cursor-pointer"><span class="mega-icon" data-icon="sign"></span>Sign PDF</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- 9-DOTS GRID POPOVER MENU -->
+        <div class="relative">
+          <button type="button" id="appsMenuBtn" aria-label="More RoyalPDF menu" class="p-2.5 rounded-2xl bg-royal-800/90 hover:bg-royal-700 border border-royal-700/80 text-indigo-100 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+              <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+              <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+            </svg>
+          </button>
+
+          <div id="appsMenuPopover" class="hidden fixed sm:absolute right-4 sm:right-0 top-[68px] sm:top-auto sm:mt-2 w-[min(94vw,680px)] bg-white text-slate-800 border border-slate-200 rounded-3xl shadow-2xl p-6 z-50">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+              <!-- Column 1: Other Products -->
+              <div class="space-y-3">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Other Products</p>
+                <button type="button" data-info="royalimg" class="info-trigger w-full flex items-start gap-3 p-2 rounded-2xl hover:bg-slate-50 text-left cursor-pointer">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-sm text-royal-900">RoyalIMG</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Soon</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Quick browser image utilities</p>
+                  </div>
+                </button>
+
+                <button type="button" data-info="royalsign" class="info-trigger w-full flex items-start gap-3 p-2 rounded-2xl hover:bg-slate-50 text-left cursor-pointer">
+                  <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-sm text-royal-900">RoyalSign</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Soon</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Simple document stamp &amp; sign</p>
+                  </div>
+                </button>
+
+                <button type="button" data-info="royalapi" class="info-trigger w-full flex items-start gap-3 p-2 rounded-2xl hover:bg-slate-50 text-left cursor-pointer">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-sm text-royal-900">RoyalAPI</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Soon</span>
+                    </div>
+                    <p class="text-xs text-slate-500">Future automation toolkit</p>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Column 2: Solutions & Applications -->
+              <div class="space-y-4">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Solutions</p>
+                  <button type="button" data-info="business" class="info-trigger w-full flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/60 text-left cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl bg-royal-900 text-amber-400 flex items-center justify-center font-extrabold text-sm shrink-0">B</div>
+                    <div>
+                      <span class="font-bold text-sm text-royal-900 block">Business</span>
+                      <p class="text-xs text-slate-500">Fast offline-safe PDF workflow for offices</p>
+                    </div>
+                  </button>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Applications</p>
+                  <button type="button" data-info="desktop" class="info-trigger w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left cursor-pointer">
+                    <svg class="w-5 h-5 text-royal-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <div>
+                      <span class="font-bold text-xs text-royal-900 block">Desktop App</span>
+                      <span class="text-[11px] text-slate-500">Browser install · Soon</span>
+                    </div>
+                  </button>
+                  <button type="button" data-info="mobile" class="info-trigger w-full flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 text-left cursor-pointer">
+                    <svg class="w-5 h-5 text-royal-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    <div>
+                      <span class="font-bold text-xs text-royal-900 block">Mobile App</span>
+                      <span class="text-[11px] text-slate-500">Android &amp; iOS · Soon</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Column 3: Info Links, Contact, Story & Language Flyout -->
+              <div class="flex flex-col justify-between md:border-l md:border-slate-100 md:pl-5 space-y-4">
+                <ul class="space-y-1 text-sm">
+                  <li><button type="button" data-info="pricing" class="info-trigger w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">Pricing</button></li>
+                  <li><button type="button" data-tab="legal" class="tool-tab-trigger w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">Security &amp; Privacy</button></li>
+                  <li><button type="button" data-tab="story" class="tool-tab-trigger w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">Our Story</button></li>
+                  <li><button type="button" data-tab="contact" class="tool-tab-trigger w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-50 font-medium text-slate-700 cursor-pointer">Contact</button></li>
+                </ul>
+
+                <div class="pt-3 border-t border-slate-100 space-y-1">
+                  <button type="button" data-info="help" class="info-trigger w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-slate-50 text-sm font-medium text-slate-700 cursor-pointer">
+                    <span>Help</span><span class="text-slate-400">›</span>
+                  </button>
+                  <button type="button" id="langFlyoutBtn" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-royal-900 cursor-pointer">
+                    <span>Language</span><span class="text-slate-500">‹</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Language Flyout Panel -->
+              <div id="langFlyoutPanel" class="hidden md:absolute md:right-[34%] md:top-0 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 w-48 z-50 space-y-1">
+                <button type="button" data-lang="en" class="lang-option w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-royal-900 cursor-pointer">✓ English</button>
+                <button type="button" data-lang="hi-en" class="lang-option w-full text-left px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">Hinglish</button>
+                <button type="button" data-lang="hi" class="lang-option w-full text-left px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">हिंदी</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <nav class="flex items-center bg-royal-800/90 p-1 rounded-2xl border border-royal-700/80 overflow-x-auto">
-        <button type="button" data-tab="jpg2pdf" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer">JPG to PDF</button>
-        <button type="button" data-tab="pdf2img" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">PDF to Image</button>
-        <button type="button" data-tab="mergepdf" class="tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer">Merge PDF</button>
-      </nav>
     </div>
   </header>
 
@@ -68,8 +248,8 @@
     <section id="panel-jpg2pdf" class="tool-panel space-y-6">
       <div id="jpgHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
         <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-royal-900 mb-2.5">Convert JPG Images to PDF in Seconds</h1>
-          <p class="text-sm sm:text-base text-slate-600">Upload photos, reorder pages, choose layout, and download PDF.</p>
+          <h1 id="heroTitleJpg" class="text-3xl sm:text-4xl font-extrabold text-royal-900 mb-2.5">Convert JPG Images to PDF in Seconds</h1>
+          <p id="heroSubJpg" class="text-sm sm:text-base text-slate-600">Upload photos, rotate or reorder pages, choose layout, and download PDF.</p>
         </div>
 
         <div id="jpgDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer shadow-sm">
@@ -77,7 +257,7 @@
           <button type="button" id="jpgSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg cursor-pointer">
             + Select JPG Images
           </button>
-          <p class="mt-4 text-xs sm:text-sm text-slate-500">or drag and drop JPG / JPEG / PNG files here</p>
+          <p class="mt-4 text-xs sm:text-sm text-slate-500">or drag and drop JPG / JPEG / PNG / WebP files here</p>
         </div>
       </div>
 
@@ -88,7 +268,8 @@
               <h2 class="font-bold text-royal-900 text-lg">Your Pages</h2>
               <span id="jpgCountBadge" class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-royal-100 text-royal-800">0</span>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="jpgSortBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Sort A-Z</button>
               <button type="button" id="jpgAddMoreBtn" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-royal-50 text-royal-700 cursor-pointer">+ Add More</button>
               <button type="button" id="jpgClearAllBtn" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-500 hover:text-rose-600 cursor-pointer">Clear All</button>
             </div>
@@ -102,21 +283,21 @@
             <button type="button" data-orientation="portrait" class="jpg-orientation-btn p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm cursor-pointer">Portrait</button>
             <button type="button" data-orientation="landscape" class="jpg-orientation-btn p-3 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm cursor-pointer">Landscape</button>
           </div>
-
           <div class="grid grid-cols-3 gap-2">
             <button type="button" data-pagesize="a4" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer">A4</button>
             <button type="button" data-pagesize="letter" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Letter</button>
             <button type="button" data-pagesize="fit" class="jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">Fit Image</button>
           </div>
-
           <div class="grid grid-cols-3 gap-2">
             <button type="button" data-margin="0" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer">0 mm</button>
             <button type="button" data-margin="10" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">10 mm</button>
             <button type="button" data-margin="20" class="jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer">20 mm</button>
           </div>
-
+          <label class="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="jpgMergeAfter" checked class="w-4 h-4 accent-royal-700 rounded cursor-pointer" />
+            <span>Merge all images in one PDF file</span>
+          </label>
           <input type="text" id="jpgFilenameInput" value="RoyalPDF-Document" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
-
           <button type="button" id="jpgConvertBtn" class="w-full py-4 px-6 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold text-base cursor-pointer">
             <span id="jpgConvertBtnText">Convert &amp; Download PDF</span>
           </button>
@@ -133,11 +314,9 @@
           <button type="button" id="p2iSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF File</button>
         </div>
       </div>
-
       <div id="p2iLoadingState" class="hidden max-w-md mx-auto bg-white rounded-3xl border p-8 text-center">
         <p id="p2iLoadingProgress" class="font-bold text-royal-900">Rendering PDF Pages...</p>
       </div>
-
       <div id="p2iWorkspace" class="hidden space-y-6">
         <div class="bg-white rounded-3xl border p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -162,19 +341,18 @@
           <button type="button" id="mergeSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF Files</button>
         </div>
       </div>
-
       <div id="mergeWorkspace" class="hidden max-w-4xl mx-auto grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 bg-white rounded-3xl border p-5 space-y-3">
-          <div class="flex justify-between items-center pb-3 border-b">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b">
             <h3 class="font-bold text-royal-900">PDF Queue <span id="mergeFileCountBadge" class="ml-1 text-xs bg-royal-100 px-2 py-0.5 rounded-full">0</span></h3>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="mergeSortBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Sort A-Z</button>
               <button type="button" id="mergeAddMoreBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-royal-50 text-royal-700 cursor-pointer">+ Add PDFs</button>
               <button type="button" id="mergeClearBtn" class="px-3 py-1.5 rounded-xl text-xs text-slate-500 cursor-pointer">Clear</button>
             </div>
           </div>
           <div id="mergeFileList" class="space-y-2"></div>
         </div>
-
         <aside class="lg:col-span-5 bg-white rounded-3xl border p-5 space-y-4">
           <div class="grid grid-cols-2 gap-3 text-center">
             <div class="bg-slate-50 rounded-2xl p-3"><span class="text-xs text-slate-400 block">Files</span><strong id="mergeSummaryFiles" class="text-xl">0</strong></div>
@@ -185,77 +363,402 @@
         </aside>
       </div>
     </section>
+
+    <!-- TOOL 4: SPLIT PDF -->
+    <section id="panel-splitpdf" class="tool-panel hidden space-y-6">
+      <div id="splitHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
+        <h2 class="text-3xl font-extrabold text-royal-900">Split PDF Pages or Extract Range</h2>
+        <div id="splitDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer">
+          <input type="file" id="splitFileInput" accept="application/pdf" class="hidden" />
+          <button type="button" id="splitSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF File</button>
+        </div>
+      </div>
+      <div id="splitWorkspace" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border p-6 space-y-4">
+        <div class="flex items-center justify-between border-b pb-3">
+          <div>
+            <h3 id="splitFileName" class="font-bold text-royal-900">document.pdf</h3>
+            <p id="splitPageInfo" class="text-xs text-slate-500">0 pages</p>
+          </div>
+          <button type="button" id="splitResetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 cursor-pointer">Change PDF</button>
+        </div>
+        <label class="block text-sm font-semibold text-slate-700">
+          Page ranges (e.g. <span class="text-royal-700">1-3, 5</span>)
+          <input type="text" id="splitRangeInput" value="1" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+        </label>
+        <button type="button" id="splitExecuteBtn" class="w-full py-4 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold cursor-pointer">Extract &amp; Download PDF</button>
+      </div>
+    </section>
+
+    <!-- TOOL 5: COMPRESS PDF -->
+    <section id="panel-compresspdf" class="tool-panel hidden space-y-6">
+      <div id="compressHeroSection" class="max-w-2xl mx-auto text-center space-y-6 pt-2">
+        <h2 class="text-3xl font-extrabold text-royal-900">Compress PDF File Size</h2>
+        <div id="compressDropZone" class="bg-white border-2 border-dashed border-indigo-200 hover:border-royal-600 rounded-3xl p-8 sm:p-14 text-center cursor-pointer">
+          <input type="file" id="compressFileInput" accept="application/pdf" class="hidden" />
+          <button type="button" id="compressSelectBtn" class="inline-flex items-center gap-2 bg-royal-700 hover:bg-royal-800 text-white font-bold text-lg px-8 py-4 rounded-2xl cursor-pointer">+ Select PDF File</button>
+        </div>
+      </div>
+      <div id="compressWorkspace" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border p-6 space-y-4">
+        <div class="flex items-center justify-between border-b pb-3">
+          <div>
+            <h3 id="compressFileName" class="font-bold text-royal-900">document.pdf</h3>
+            <p id="compressFileInfo" class="text-xs text-slate-500">0 KB</p>
+          </div>
+          <button type="button" id="compressResetBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 cursor-pointer">Change PDF</button>
+        </div>
+        <label class="block text-sm font-semibold text-slate-700">
+          Compression Level
+          <select id="compressQualitySelect" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
+            <option value="0.55">Strong Compression (smaller file)</option>
+            <option value="0.75" selected>Balanced (recommended)</option>
+            <option value="0.88">Light Compression (higher clarity)</option>
+          </select>
+        </label>
+        <p id="compressStatus" class="text-xs text-slate-500"></p>
+        <button type="button" id="compressExecuteBtn" class="w-full py-4 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold cursor-pointer">Compress &amp; Download PDF</button>
+      </div>
+    </section>
+
+    <!-- TOOL 6: BROWSER-ONLY PDF SUITE -->
+    <section id="panel-extratools" class="tool-panel hidden space-y-6">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+          <div>
+            <h2 id="extraToolTitle" class="text-2xl font-extrabold text-royal-900">PDF Utility</h2>
+            <p id="extraToolDesc" class="text-sm text-slate-500">Browser-based document action.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">RoyalPDF Suite</span>
+        </div>
+        <div id="extraPdfControls" class="space-y-4">
+          <input type="file" id="extraPdfInput" accept="application/pdf" class="block w-full text-sm text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:font-bold file:bg-royal-50 file:text-royal-700 hover:file:bg-royal-100 cursor-pointer" />
+          <div id="extraOptionBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <p id="extraStatus" class="text-xs text-slate-500"></p>
+          <button type="button" id="extraExecuteBtn" class="w-full py-4 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-extrabold cursor-pointer">Process &amp; Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: DATA SECURITY & PRIVACY -->
+    <section id="panel-legal" class="tool-panel hidden space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-900">Data Security and Privacy policies</h2>
+        <p class="text-sm sm:text-base text-slate-600">How RoyalPDF Tools handles client-side processing, privacy, and usage terms.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-royal-700 flex items-center justify-center font-extrabold">S</div>
+          <h3 class="font-bold text-lg text-royal-900">Security</h3>
+          <p class="text-sm text-slate-600">Tools run locally inside your browser sandbox so confidential documents stay on your device.</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold">P</div>
+          <h3 class="font-bold text-lg text-royal-900">Privacy</h3>
+          <p class="text-sm text-slate-600">Zero file uploads to external PDF servers. Closing or refreshing the tab clears memory.</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-extrabold">T</div>
+          <h3 class="font-bold text-lg text-royal-900">Terms</h3>
+          <p class="text-sm text-slate-600">Use RoyalPDF Tools responsibly for lawful office, study, and personal document workflows.</p>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-extrabold">C</div>
+          <h3 class="font-bold text-lg text-royal-900">Cookies &amp; Storage</h3>
+          <p class="text-sm text-slate-600">No ad-tracking cookies; only basic browser caching from your host/CDN may occur.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: OUR STORY -->
+    <section id="panel-story" class="tool-panel hidden">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm space-y-5">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-900 text-center">Our Story</h2>
+        <p class="text-slate-600 leading-relaxed">RoyalPDF Tools was built to make everyday PDF tasks—merging, splitting, compressing, rotating, and converting images—fast and friction-free without forcing logins or queue limits.</p>
+        <p class="text-slate-600 leading-relaxed">Designed for operations desks, students, and small teams, our browser-first architecture keeps files right where they belong: on your computer.</p>
+        <p class="text-slate-600 leading-relaxed">As the suite grows, we are adding lighter utilities like watermarks, page numbers, and future desktop/mobile shortcuts while staying clean and ad-free.</p>
+      </div>
+    </section>
+
+    <!-- PAGE: CONTACT -->
+    <section id="panel-contact" class="tool-panel hidden">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-2">
+        <div class="lg:col-span-5 space-y-3">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-royal-900">Contact</h2>
+          <p class="text-slate-600 leading-relaxed">Report a bug, suggest a browser PDF tool, or share feedback about RoyalPDF Tools.</p>
+        </div>
+        <form id="contactForm" class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-semibold text-slate-700">Your name*
+              <input type="text" id="contactName" required placeholder="Your name" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">Your email*
+              <input type="email" id="contactEmail" required placeholder="Your email" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </label>
+          </div>
+          <label class="block text-sm font-semibold text-slate-700">General Subject*
+            <select id="contactSubject" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium">
+              <option value="Feedback">Feedback &amp; Suggestions</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Privacy Question">Privacy &amp; Security Question</option>
+            </select>
+          </label>
+          <label class="block text-sm font-semibold text-slate-700">Message
+            <textarea id="contactMessage" rows="3" placeholder="Write your message..." class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+          </label>
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <p id="contactStatus" class="text-xs font-semibold text-emerald-700"></p>
+            <button type="submit" class="px-7 py-3 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm cursor-pointer">Send Note</button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- INFO MODAL -->
+  <div id="infoModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="infoModalBadge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-royal-700 mb-1">RoyalPDF Info</span>
+          <h3 id="infoModalTitle" class="text-xl font-extrabold text-royal-900">Title</h3>
+        </div>
+        <button type="button" id="infoModalClose" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <p id="infoModalBody" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end">
+        <button type="button" id="infoModalOk" class="px-5 py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-sm font-bold cursor-pointer">Got it</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    // Tabs
-    document.querySelectorAll('.tool-tab-btn').forEach((btn) => {
+    // 9-Dots Menu Toggle, Language Flyout & Info Modal
+    const appsBtn = document.getElementById('appsMenuBtn');
+    const appsPop = document.getElementById('appsMenuPopover');
+    const langFlyoutBtn = document.getElementById('langFlyoutBtn');
+    const langFlyoutPanel = document.getElementById('langFlyoutPanel');
+
+    appsBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      appsPop?.classList.toggle('hidden');
+      langFlyoutPanel?.classList.add('hidden');
+    });
+    langFlyoutBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langFlyoutPanel?.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (appsPop && !appsPop.contains(e.target) && !appsBtn?.contains(e.target)) {
+        appsPop.classList.add('hidden');
+        langFlyoutPanel?.classList.add('hidden');
+      }
+    });
+
+    const infoContent = {
+      pricing: { badge: 'Free Forever', title: 'Pricing', body: 'RoyalPDF Tools ke saare browser-based features bilkul free hain—koi login ya subscription required nahi hai.' },
+      help: { badge: 'Support', title: 'Help & Tips', body: 'Files select karein ya drag-and-drop karein. Reorder ke liye ↑ / ↓ use karein. Purana cache dikhe to Ctrl + F5 press karein.' },
+      business: { badge: 'Workflow', title: 'Business & Office Use', body: 'Files device se bahar nahi jaati, isliye confidential PDF kaam ke liye safe choice hai.' },
+      royalimg: { badge: 'Coming Soon', title: 'RoyalIMG', body: 'Dedicated browser image resizer aur compressor jald aayega.' },
+      royalsign: { badge: 'Coming Soon', title: 'RoyalSign', body: 'Standalone signature placement tool future update mein aayega.' },
+      royalapi: { badge: 'Coming Soon', title: 'RoyalAPI', body: 'Developers ke liye automation roadmap item.' },
+      desktop: { badge: 'Coming Soon', title: 'Desktop App', body: 'Installable PWA / desktop shortcut support future plan hai.' },
+      mobile: { badge: 'Coming Soon', title: 'Mobile App', body: 'Mobile browser mein site smoothly chalti hai; dedicated app wrapper future plan hai.' }
+    };
+
+    const modal = document.getElementById('infoModal');
+    function closeModal() { modal?.classList.add('hidden'); modal?.classList.remove('flex'); }
+    document.querySelectorAll('.info-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll('.tool-tab-btn').forEach((b) => {
-          b.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer';
+        const data = infoContent[btn.dataset.info];
+        if (!data || !modal) return;
+        document.getElementById('infoModalBadge').textContent = data.badge;
+        document.getElementById('infoModalTitle').textContent = data.title;
+        document.getElementById('infoModalBody').textContent = data.body;
+        appsPop?.classList.add('hidden');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+      });
+    });
+    document.getElementById('infoModalClose')?.addEventListener('click', closeModal);
+    document.getElementById('infoModalOk')?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // Language switcher
+    const i18n = {
+      en: { tagline: 'Fast, Private & Browser-Based PDF Studio', heroTitle: 'Convert JPG Images to PDF in Seconds', heroSub: 'Upload photos, rotate or reorder pages, choose layout, and download PDF.', selectJpg: '+ Select JPG Images' },
+      'hi-en': { tagline: 'Fast, Private aur Browser-Based PDF Studio', heroTitle: 'JPG Images ko Seconds mein PDF Banayein', heroSub: 'Photos upload karein, rotate ya reorder karein, layout chunein aur PDF download karein.', selectJpg: '+ JPG Images Chunein' },
+      hi: { tagline: 'तेज़, सुरक्षित और ब्राउज़र-आधारित PDF स्टूडियो', heroTitle: 'JPG इमेज को कुछ सेकंड में PDF में बदलें', heroSub: 'फ़ोटो अपलोड करें, पेज घुमाएं या क्रम बदलें, लेआउट चुनें और PDF डाउनलोड करें।', selectJpg: '+ JPG इमेज चुनें' }
+    };
+    document.querySelectorAll('.lang-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const code = opt.dataset.lang;
+        const t = i18n[code] || i18n.en;
+        document.getElementById('brandTagline').textContent = t.tagline;
+        document.getElementById('heroTitleJpg').textContent = t.heroTitle;
+        document.getElementById('heroSubJpg').textContent = t.heroSub;
+        document.getElementById('jpgSelectBtn').textContent = t.selectJpg;
+        document.querySelectorAll('.lang-option').forEach((x) => {
+          const active = x.dataset.lang === code;
+          x.className = active ? 'lang-option w-full text-left px-3 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-royal-900 cursor-pointer' : 'lang-option w-full text-left px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-slate-50 cursor-pointer';
+          x.textContent = (active ? '✓ ' : '') + (x.dataset.lang === 'en' ? 'English' : x.dataset.lang === 'hi-en' ? 'Hinglish' : 'हिंदी');
         });
-        btn.className = 'tool-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer';
-        document.querySelectorAll('.tool-panel').forEach((p) => p.classList.add('hidden'));
-        document.getElementById('panel-' + tab)?.classList.remove('hidden');
+        langFlyoutPanel?.classList.add('hidden');
+        appsPop?.classList.add('hidden');
       });
     });
 
-    // Helper: wire dropzone + button + input cleanly without double-triggering
-    function wirePicker(dropZoneId, btnId, inputId, onFiles) {
-      const zone = document.getElementById(dropZoneId);
-      const btn = document.getElementById(btnId);
-      const input = document.getElementById(inputId);
-      if (!zone || !btn || !input) return;
+    // Contact form local feedback
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName')?.value.trim();
+      document.getElementById('contactStatus').textContent = `Thanks ${name || 'there'}! Static hosting ke liye form submit note local browser mein record hua hai.`;
+      e.target.reset();
+    });
 
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        input.click();
+    const iconRegistry = {
+      merge: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-4-4v8m-7 7h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>' },
+      split: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>' },
+      remove: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>' },
+      extract: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>' },
+      organize: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>' },
+      scan: { color: 'text-rose-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7M8 12h8"/>' },
+      compress: { color: 'text-emerald-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>' },
+      repair: { color: 'text-emerald-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3" stroke-width="2"/>' },
+      jpg: { color: 'text-amber-500', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>' },
+      img: { color: 'text-amber-500', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>' },
+      rotate: { color: 'text-purple-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>' },
+      number: { color: 'text-purple-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/>' },
+      watermark: { color: 'text-purple-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>' },
+      edit: { color: 'text-purple-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>' },
+      unlock: { color: 'text-sky-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>' },
+      sign: { color: 'text-sky-600', path: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>' }
+    };
+
+    document.querySelectorAll('.mega-icon').forEach((el) => {
+      const def = iconRegistry[el.dataset.icon];
+      if (!def) return;
+      el.innerHTML = `<svg class="w-4 h-4 shrink-0 ${def.color}" fill="none" viewBox="0 0 24 24" stroke="currentColor">${def.path}</svg>`;
+    });
+
+    function activateTab(tab) {
+      document.querySelectorAll('.tool-tab-btn').forEach((b) => {
+        const isMatch = b.dataset.tab === tab;
+        b.className = isMatch
+          ? 'tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-royal-900 whitespace-nowrap cursor-pointer'
+          : 'tool-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-indigo-100 hover:bg-royal-700/60 whitespace-nowrap cursor-pointer';
       });
+      document.querySelectorAll('.tool-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab)?.classList.remove('hidden');
+      appsPop?.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.tool-tab-btn, .tool-tab-trigger').forEach((el) => {
+      el.addEventListener('click', () => { if (el.dataset.tab) activateTab(el.dataset.tab); });
+    });
+
+    const extraToolMeta = {
+      'remove-pages': { title: 'Remove Pages', desc: 'Delete specific pages from a PDF (e.g. 2, 4-5).', mode: 'remove', placeholder: '2, 4' },
+      'extract-pages': { title: 'Extract Pages', desc: 'Save only selected pages as a new PDF.', mode: 'extract', placeholder: '1-2' },
+      'organize-pdf': { title: 'Organize PDF', desc: 'Reorder pages using a custom sequence (e.g. 3, 1, 2).', mode: 'organize', placeholder: '2, 1' },
+      'repair-pdf': { title: 'Repair PDF', desc: 'Re-build PDF structure in browser.', mode: 'copy' },
+      'rotate-pdf': { title: 'Rotate PDF', desc: 'Rotate all PDF pages clockwise by 90°, 180°, or 270°.', mode: 'rotate' },
+      'add-page-numbers': { title: 'Add Page Numbers', desc: 'Stamp page numbers at the bottom center of every page.', mode: 'pagenum' },
+      'add-watermark': { title: 'Add Watermark', desc: 'Add diagonal text watermark across every page.', mode: 'watermark', placeholder: 'ROYALPDF' },
+      'edit-pdf': { title: 'Edit PDF', desc: 'Stamp a label onto PDF pages.', mode: 'watermark', placeholder: 'DRAFT' },
+      'unlock-pdf': { title: 'Unlock PDF', desc: 'Re-save an open/unlocked PDF copy.', mode: 'copy' },
+      'sign-pdf': { title: 'Sign PDF', desc: 'Stamp a signature label onto PDF pages.', mode: 'watermark', placeholder: 'SIGNED' }
+    };
+
+    let currentExtraKey = 'rotate-pdf';
+    function openExtraTool(key) {
+      currentExtraKey = key;
+      const meta = extraToolMeta[key] || { title: 'PDF Utility', desc: 'Browser-based PDF tool.', mode: 'copy' };
+      document.getElementById('extraToolTitle').textContent = meta.title;
+      document.getElementById('extraToolDesc').textContent = meta.desc;
+      document.getElementById('extraStatus').textContent = '';
+      const box = document.getElementById('extraOptionBox');
+      if (meta.mode === 'rotate') box.innerHTML = '<select id="extraAngle" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold"><option value="90">Rotate 90° Clockwise</option><option value="180">Rotate 180°</option><option value="270">Rotate 270° (90° CCW)</option></select>';
+      else if (meta.mode === 'remove' || meta.mode === 'extract' || meta.mode === 'organize') box.innerHTML = `<input id="extraPagesInput" type="text" placeholder="${meta.placeholder || '1-2'}" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />`;
+      else if (meta.mode === 'watermark') box.innerHTML = `<input id="extraWatermarkInput" type="text" value="${meta.placeholder || 'ROYALPDF'}" class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />`;
+      else box.innerHTML = '';
+      activateTab('extratools');
+    }
+    document.querySelectorAll('.mega-tool-btn').forEach((btn) => btn.addEventListener('click', () => openExtraTool(btn.dataset.tool)));
+
+    function parsePageList(str, max) {
+      const set = new Set();
+      (str || '').split(',').map((s) => s.trim()).filter(Boolean).forEach((part) => {
+        if (part.includes('-')) {
+          const [a, b] = part.split('-').map(Number);
+          if (!a || !b) return;
+          for (let i = Math.max(1, Math.min(a, b)); i <= Math.min(max, Math.max(a, b)); i++) set.add(i - 1);
+        } else { const n = Number(part); if (n >= 1 && n <= max) set.add(n - 1); }
+      });
+      return Array.from(set);
+    }
+
+    document.getElementById('extraExecuteBtn')?.addEventListener('click', async () => {
+      const file = document.getElementById('extraPdfInput')?.files?.[0];
+      if (!file || !window.PDFLib) return;
+      const meta = extraToolMeta[currentExtraKey];
+      const status = document.getElementById('extraStatus'); status.textContent = 'Processing...';
+      const src = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+      const total = src.getPageCount();
+      let out = await PDFLib.PDFDocument.create();
+      if (meta.mode === 'remove') {
+        const drop = new Set(parsePageList(document.getElementById('extraPagesInput')?.value, total));
+        (await out.copyPages(src, Array.from({ length: total }, (_, i) => i).filter((i) => !drop.has(i)))).forEach((p) => out.addPage(p));
+      } else if (meta.mode === 'extract') {
+        (await out.copyPages(src, parsePageList(document.getElementById('extraPagesInput')?.value, total))).forEach((p) => out.addPage(p));
+      } else if (meta.mode === 'organize') {
+        const order = parsePageList(document.getElementById('extraPagesInput')?.value, total);
+        (await out.copyPages(src, order.length ? order : src.getPageIndices())).forEach((p) => out.addPage(p));
+      } else out = src;
+
+      const pages = out.getPages();
+      if (meta.mode === 'rotate') {
+        const angle = Number(document.getElementById('extraAngle')?.value || 90);
+        pages.forEach((p) => p.setRotation(PDFLib.degrees((p.getRotation().angle + angle) % 360)));
+      } else if (meta.mode === 'pagenum') {
+        pages.forEach((p, i) => p.drawText(`${i + 1} / ${pages.length}`, { x: p.getSize().width / 2 - 14, y: 18, size: 11 }));
+      } else if (meta.mode === 'watermark') {
+        const text = (document.getElementById('extraWatermarkInput')?.value || 'ROYALPDF').trim();
+        pages.forEach((p) => p.drawText(text, { x: p.getSize().width * 0.25, y: p.getSize().height * 0.5, size: 36, rotate: PDFLib.degrees(35), opacity: 0.22 }));
+      }
+      const blob = new Blob([await out.save()], { type: 'application/pdf' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${file.name.replace(/\.pdf$/i, '')}-${currentExtraKey}.pdf`; a.click();
+      status.textContent = 'Download ready.';
+    });
+
+    function wirePicker(dropZoneId, btnId, inputId, onFiles) {
+      const zone = document.getElementById(dropZoneId), btn = document.getElementById(btnId), input = document.getElementById(inputId);
+      if (!zone || !btn || !input) return;
+      btn.addEventListener('click', (e) => { e.stopPropagation(); input.click(); });
       zone.addEventListener('click', () => input.click());
       zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('border-royal-600'); });
       zone.addEventListener('dragleave', () => zone.classList.remove('border-royal-600'));
-      zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.classList.remove('border-royal-600');
-        if (e.dataTransfer?.files?.length) onFiles(Array.from(e.dataTransfer.files));
-      });
-      input.addEventListener('change', () => {
-        if (input.files?.length) onFiles(Array.from(input.files));
-        input.value = '';
-      });
+      zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('border-royal-600'); if (e.dataTransfer?.files?.length) onFiles(Array.from(e.dataTransfer.files)); });
+      input.addEventListener('change', () => { if (input.files?.length) onFiles(Array.from(input.files)); input.value = ''; });
     }
 
     // 1. JPG TO PDF
-    const jpgState = { items: [], orientation: 'portrait', pageSize: 'a4', margin: 0 };
-
+    const jpgState = { items: [], orientation: 'portrait', pageSize: 'a4', margin: 0, sortAsc: true };
     function renderJpgGrid() {
-      const hero = document.getElementById('jpgHeroSection');
-      const ws = document.getElementById('jpgEditorWorkspace');
-      const grid = document.getElementById('jpgImageGrid');
-      const badge = document.getElementById('jpgCountBadge');
-      badge.textContent = String(jpgState.items.length);
-
-      if (!jpgState.items.length) {
-        hero.classList.remove('hidden');
-        ws.classList.add('hidden');
-        ws.classList.remove('grid');
-        return;
-      }
-      hero.classList.add('hidden');
-      ws.classList.remove('hidden');
-      ws.classList.add('grid');
-
+      const hero = document.getElementById('jpgHeroSection'), ws = document.getElementById('jpgEditorWorkspace'), grid = document.getElementById('jpgImageGrid');
+      document.getElementById('jpgCountBadge').textContent = String(jpgState.items.length);
+      if (!jpgState.items.length) { hero.classList.remove('hidden'); ws.classList.add('hidden'); ws.classList.remove('grid'); return; }
+      hero.classList.add('hidden'); ws.classList.remove('hidden'); ws.classList.add('grid');
       grid.innerHTML = jpgState.items.map((item, idx) => `
         <div class="border rounded-2xl p-2 bg-slate-50 flex flex-col gap-2">
-          <img src="${item.url}" alt="${item.file.name}" class="w-full h-32 object-cover rounded-xl bg-white" />
-          <div class="flex items-center justify-between text-xs">
+          <div class="w-full h-32 rounded-xl bg-white overflow-hidden flex items-center justify-center">
+            <img src="${item.url}" alt="${item.file.name}" class="max-h-full max-w-full object-contain transition-transform" style="transform: rotate(${item.rotation}deg)" />
+          </div>
+          <div class="flex items-center justify-between text-xs gap-1">
             <span class="font-bold text-slate-700">#${idx + 1}</span>
             <div class="flex gap-1">
+              <button type="button" onclick="rotateJpg(${idx})" class="px-1.5 py-0.5 bg-white border rounded cursor-pointer">↻</button>
               <button type="button" onclick="moveJpg(${idx}, -1)" class="px-1.5 py-0.5 bg-white border rounded cursor-pointer">↑</button>
               <button type="button" onclick="moveJpg(${idx}, 1)" class="px-1.5 py-0.5 bg-white border rounded cursor-pointer">↓</button>
               <button type="button" onclick="removeJpg(${idx})" class="px-1.5 py-0.5 bg-rose-50 text-rose-600 border border-rose-200 rounded cursor-pointer">×</button>
@@ -264,194 +767,143 @@
         </div>
       `).join('');
     }
+    window.rotateJpg = (i) => { jpgState.items[i].rotation = (jpgState.items[i].rotation + 90) % 360; renderJpgGrid(); };
+    window.moveJpg = (i, delta) => { const j = i + delta; if (j < 0 || j >= jpgState.items.length) return; [jpgState.items[i], jpgState.items[j]] = [jpgState.items[j], jpgState.items[i]]; renderJpgGrid(); };
+    window.removeJpg = (i) => { URL.revokeObjectURL(jpgState.items[i].url); jpgState.items.splice(i, 1); renderJpgGrid(); };
+    wirePicker('jpgDropZone', 'jpgSelectBtn', 'jpgFileInput', (files) => { files.filter((f) => f.type.startsWith('image/')).forEach((file) => jpgState.items.push({ file, url: URL.createObjectURL(file), rotation: 0 })); renderJpgGrid(); });
 
-    window.moveJpg = (i, delta) => {
-      const j = i + delta;
-      if (j < 0 || j >= jpgState.items.length) return;
-      [jpgState.items[i], jpgState.items[j]] = [jpgState.items[j], jpgState.items[i]];
-      renderJpgGrid();
-    };
-    window.removeJpg = (i) => {
-      URL.revokeObjectURL(jpgState.items[i].url);
-      jpgState.items.splice(i, 1);
-      renderJpgGrid();
-    };
-
-    function addJpgFiles(files) {
-      const imgs = files.filter((f) => f.type.startsWith('image/'));
-      imgs.forEach((file) => jpgState.items.push({ file, url: URL.createObjectURL(file) }));
-      renderJpgGrid();
+    function getRotatedDataUrl(img, rotation) {
+      const rad = (rotation * Math.PI) / 180, swap = rotation === 90 || rotation === 270;
+      const canvas = document.createElement('canvas'); canvas.width = swap ? img.height : img.width; canvas.height = swap ? img.width : img.height;
+      const ctx = canvas.getContext('2d'); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(rad); ctx.drawImage(img, -img.width / 2, -img.height / 2);
+      return { dataUrl: canvas.toDataURL('image/jpeg', 0.94), width: canvas.width, height: canvas.height };
     }
-
-    wirePicker('jpgDropZone', 'jpgSelectBtn', 'jpgFileInput', addJpgFiles);
+    function addItemToPdf(doc, prepared, isFirst) {
+      const { jsPDF } = window.jspdf;
+      const fmt = jpgState.pageSize === 'fit' ? [prepared.width * 0.264583, prepared.height * 0.264583] : jpgState.pageSize;
+      if (!doc) doc = new jsPDF({ orientation: jpgState.orientation, unit: 'mm', format: fmt }); else if (!isFirst) doc.addPage(fmt, jpgState.orientation);
+      const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(), m = jpgState.pageSize === 'fit' ? 0 : jpgState.margin;
+      const ratio = Math.min(Math.max(10, pw - m * 2) / prepared.width, Math.max(10, ph - m * 2) / prepared.height);
+      doc.addImage(prepared.dataUrl, 'JPEG', (pw - prepared.width * ratio) / 2, (ph - prepared.height * ratio) / 2, prepared.width * ratio, prepared.height * ratio);
+      return doc;
+    }
+    document.getElementById('jpgSortBtn')?.addEventListener('click', () => { jpgState.items.sort((a, b) => jpgState.sortAsc ? a.file.name.localeCompare(b.file.name) : b.file.name.localeCompare(a.file.name)); jpgState.sortAsc = !jpgState.sortAsc; renderJpgGrid(); });
     document.getElementById('jpgAddMoreBtn')?.addEventListener('click', () => document.getElementById('jpgFileInput')?.click());
-    document.getElementById('jpgClearAllBtn')?.addEventListener('click', () => {
-      jpgState.items.forEach((x) => URL.revokeObjectURL(x.url));
-      jpgState.items = [];
-      renderJpgGrid();
-    });
-
-    document.querySelectorAll('.jpg-orientation-btn').forEach((b) => b.addEventListener('click', () => {
-      jpgState.orientation = b.dataset.orientation;
-      document.querySelectorAll('.jpg-orientation-btn').forEach((x) => x.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm cursor-pointer');
-      b.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm cursor-pointer';
-    }));
-
-    document.querySelectorAll('.jpg-pagesize-btn').forEach((b) => b.addEventListener('click', () => {
-      jpgState.pageSize = b.dataset.pagesize;
-      document.querySelectorAll('.jpg-pagesize-btn').forEach((x) => x.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer');
-      b.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer';
-    }));
-
-    document.querySelectorAll('.jpg-margin-btn').forEach((b) => b.addEventListener('click', () => {
-      jpgState.margin = Number(b.dataset.margin);
-      document.querySelectorAll('.jpg-margin-btn').forEach((x) => x.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer');
-      b.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer';
-    }));
-
+    document.getElementById('jpgClearAllBtn')?.addEventListener('click', () => { jpgState.items.forEach((x) => URL.revokeObjectURL(x.url)); jpgState.items = []; renderJpgGrid(); });
+    document.querySelectorAll('.jpg-orientation-btn').forEach((b) => b.addEventListener('click', () => { jpgState.orientation = b.dataset.orientation; document.querySelectorAll('.jpg-orientation-btn').forEach((x) => x.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-sm cursor-pointer'); b.className = 'jpg-orientation-btn p-3 rounded-2xl border-2 border-royal-600 bg-royal-50 text-royal-800 font-bold text-sm cursor-pointer'; }));
+    document.querySelectorAll('.jpg-pagesize-btn').forEach((b) => b.addEventListener('click', () => { jpgState.pageSize = b.dataset.pagesize; document.querySelectorAll('.jpg-pagesize-btn').forEach((x) => x.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer'); b.className = 'jpg-pagesize-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer'; }));
+    document.querySelectorAll('.jpg-margin-btn').forEach((b) => b.addEventListener('click', () => { jpgState.margin = Number(b.dataset.margin); document.querySelectorAll('.jpg-margin-btn').forEach((x) => x.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold cursor-pointer'); b.className = 'jpg-margin-btn py-2.5 rounded-xl border-2 border-royal-600 bg-royal-50 text-royal-800 text-xs font-bold cursor-pointer'; }));
     document.getElementById('jpgConvertBtn')?.addEventListener('click', async () => {
       if (!jpgState.items.length || !window.jspdf?.jsPDF) return;
-      const { jsPDF } = window.jspdf;
-      let doc = null;
-
-      for (let i = 0; i < jpgState.items.length; i++) {
-        const img = await new Promise((res, rej) => {
-          const el = new Image();
-          el.onload = () => res(el);
-          el.onerror = rej;
-          el.src = jpgState.items[i].url;
-        });
-
-        const fmt = jpgState.pageSize === 'fit' ? [img.width * 0.264583, img.height * 0.264583] : jpgState.pageSize;
-        if (!doc) doc = new jsPDF({ orientation: jpgState.orientation, unit: 'mm', format: fmt });
-        else doc.addPage(fmt, jpgState.orientation);
-
-        const pw = doc.internal.pageSize.getWidth();
-        const ph = doc.internal.pageSize.getHeight();
-        const m = jpgState.pageSize === 'fit' ? 0 : jpgState.margin;
-        const maxW = Math.max(10, pw - m * 2);
-        const maxH = Math.max(10, ph - m * 2);
-        const ratio = Math.min(maxW / img.width, maxH / img.height);
-        const w = img.width * ratio;
-        const h = img.height * ratio;
-        const x = (pw - w) / 2;
-        const y = (ph - h) / 2;
-        doc.addImage(img, 'JPEG', x, y, w, h);
+      const mergeAfter = Boolean(document.getElementById('jpgMergeAfter')?.checked);
+      const baseName = (document.getElementById('jpgFilenameInput')?.value || 'RoyalPDF-Document').trim().replace(/\.pdf$/i, '');
+      const preparedList = [];
+      for (const item of jpgState.items) {
+        const img = await new Promise((res, rej) => { const el = new Image(); el.onload = () => res(el); el.onerror = rej; el.src = item.url; });
+        preparedList.push({ fileName: item.file.name.replace(/\.[^.]+$/, ''), prepared: item.rotation ? getRotatedDataUrl(img, item.rotation) : { dataUrl: item.url, width: img.width, height: img.height } });
       }
-
-      const name = (document.getElementById('jpgFilenameInput')?.value || 'RoyalPDF-Document').trim();
-      doc.save(name.endsWith('.pdf') ? name : name + '.pdf');
+      if (mergeAfter) { let doc = null; preparedList.forEach((entry, idx) => { doc = addItemToPdf(doc, entry.prepared, idx === 0); }); doc.save(`${baseName}.pdf`); }
+      else { for (const entry of preparedList) { addItemToPdf(null, entry.prepared, true).save(`${entry.fileName}.pdf`); await new Promise((r) => setTimeout(r, 150)); } }
     });
 
     // 2. PDF TO IMAGE
     const p2iState = { pages: [], fileName: 'document.pdf' };
-    async function handlePdfToImg(files) {
-      const file = files[0];
-      if (!file || !window.pdfjsLib) return;
+    wirePicker('p2iDropZone', 'p2iSelectBtn', 'p2iFileInput', async (files) => {
+      const file = files[0]; if (!file || !window.pdfjsLib) return;
       p2iState.fileName = file.name.replace(/\.pdf$/i, '');
-      document.getElementById('p2iHeroSection').classList.add('hidden');
-      document.getElementById('p2iLoadingState').classList.remove('hidden');
-      document.getElementById('p2iWorkspace').classList.add('hidden');
-
-      const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      document.getElementById('p2iHeroSection').classList.add('hidden'); document.getElementById('p2iLoadingState').classList.remove('hidden'); document.getElementById('p2iWorkspace').classList.add('hidden');
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
       p2iState.pages = [];
-
       for (let p = 1; p <= pdf.numPages; p++) {
         document.getElementById('p2iLoadingProgress').textContent = `Rendering page ${p} of ${pdf.numPages}...`;
-        const page = await pdf.getPage(p);
-        const vp = page.getViewport({ scale: 2 });
-        const canvas = document.createElement('canvas');
-        canvas.width = vp.width;
-        canvas.height = vp.height;
+        const page = await pdf.getPage(p), vp = page.getViewport({ scale: 2 });
+        const canvas = document.createElement('canvas'); canvas.width = vp.width; canvas.height = vp.height;
         await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
         p2iState.pages.push({ pageNum: p, dataUrl: canvas.toDataURL('image/jpeg', 0.92) });
       }
-
-      document.getElementById('p2iLoadingState').classList.add('hidden');
-      document.getElementById('p2iWorkspace').classList.remove('hidden');
-      document.getElementById('p2iFileName').textContent = file.name;
-      document.getElementById('p2iPageCountText').textContent = `${p2iState.pages.length} pages extracted`;
-      document.getElementById('p2iPagesGrid').innerHTML = p2iState.pages.map((pg) => `
-        <div class="bg-white border rounded-2xl p-3 space-y-2">
-          <img src="${pg.dataUrl}" class="w-full h-44 object-contain rounded-xl bg-slate-50" />
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold">Page ${pg.pageNum}</span>
-            <a href="${pg.dataUrl}" download="${p2iState.fileName}-page-${pg.pageNum}.jpg" class="px-3 py-1 rounded-lg bg-royal-700 text-white font-bold">Download</a>
-          </div>
-        </div>
-      `).join('');
-    }
-    wirePicker('p2iDropZone', 'p2iSelectBtn', 'p2iFileInput', handlePdfToImg);
-    document.getElementById('p2iResetBtn')?.addEventListener('click', () => {
-      document.getElementById('p2iWorkspace').classList.add('hidden');
-      document.getElementById('p2iHeroSection').classList.remove('hidden');
+      document.getElementById('p2iLoadingState').classList.add('hidden'); document.getElementById('p2iWorkspace').classList.remove('hidden');
+      document.getElementById('p2iFileName').textContent = file.name; document.getElementById('p2iPageCountText').textContent = `${p2iState.pages.length} pages extracted`;
+      document.getElementById('p2iPagesGrid').innerHTML = p2iState.pages.map((pg) => `<div class="bg-white border rounded-2xl p-3 space-y-2"><img src="${pg.dataUrl}" class="w-full h-44 object-contain rounded-xl bg-slate-50" /><div class="flex justify-between items-center text-xs"><span class="font-bold">Page ${pg.pageNum}</span><a href="${pg.dataUrl}" download="${p2iState.fileName}-page-${pg.pageNum}.jpg" class="px-3 py-1 rounded-lg bg-royal-700 text-white font-bold">Download</a></div></div>`).join('');
     });
+    document.getElementById('p2iResetBtn')?.addEventListener('click', () => { document.getElementById('p2iWorkspace').classList.add('hidden'); document.getElementById('p2iHeroSection').classList.remove('hidden'); });
     document.getElementById('p2iDownloadZipBtn')?.addEventListener('click', async () => {
       if (!p2iState.pages.length || !window.JSZip) return;
-      const zip = new JSZip();
-      p2iState.pages.forEach((pg) => zip.file(`${p2iState.fileName}-page-${pg.pageNum}.jpg`, pg.dataUrl.split(',')[1], { base64: true }));
-      const blob = await zip.generateAsync({ type: 'blob' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${p2iState.fileName}-pages.zip`;
-      a.click();
+      const zip = new JSZip(); p2iState.pages.forEach((pg) => zip.file(`${p2iState.fileName}-page-${pg.pageNum}.jpg`, pg.dataUrl.split(',')[1], { base64: true }));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await zip.generateAsync({ type: 'blob' })); a.download = `${p2iState.fileName}-pages.zip`; a.click();
     });
 
     // 3. MERGE PDF
-    const mergeState = { files: [] };
-    async function renderMergeQueue() {
-      const hero = document.getElementById('mergeHeroSection');
-      const ws = document.getElementById('mergeWorkspace');
-      if (!mergeState.files.length) {
-        hero.classList.remove('hidden');
-        ws.classList.add('hidden');
-        ws.classList.remove('grid');
-        return;
-      }
-      hero.classList.add('hidden');
-      ws.classList.remove('hidden');
-      ws.classList.add('grid');
-
+    const mergeState = { files: [], sortAsc: true };
+    function renderMergeQueue() {
+      const hero = document.getElementById('mergeHeroSection'), ws = document.getElementById('mergeWorkspace');
+      if (!mergeState.files.length) { hero.classList.remove('hidden'); ws.classList.add('hidden'); ws.classList.remove('grid'); return; }
+      hero.classList.add('hidden'); ws.classList.remove('hidden'); ws.classList.add('grid');
       document.getElementById('mergeFileCountBadge').textContent = String(mergeState.files.length);
       document.getElementById('mergeSummaryFiles').textContent = String(mergeState.files.length);
       document.getElementById('mergeSummaryPages').textContent = String(mergeState.files.reduce((s, f) => s + f.pages, 0));
-      document.getElementById('mergeFileList').innerHTML = mergeState.files.map((item, i) => `
-        <div class="flex items-center justify-between border rounded-xl p-3 text-sm">
-          <span class="truncate font-semibold">${i + 1}. ${item.file.name} (${item.pages}p)</span>
-          <button type="button" onclick="removeMerge(${i})" class="text-rose-600 font-bold cursor-pointer">×</button>
-        </div>
-      `).join('');
+      document.getElementById('mergeFileList').innerHTML = mergeState.files.map((item, i) => `<div class="flex items-center justify-between gap-2 border rounded-xl p-3 text-sm"><span class="truncate font-semibold">${i + 1}. ${item.file.name} (${item.pages}p)</span><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="moveMerge(${i}, -1)" class="px-2 py-0.5 bg-slate-50 border rounded cursor-pointer">↑</button><button type="button" onclick="moveMerge(${i}, 1)" class="px-2 py-0.5 bg-slate-50 border rounded cursor-pointer">↓</button><button type="button" onclick="removeMerge(${i})" class="px-2 py-0.5 text-rose-600 font-bold cursor-pointer">×</button></div></div>`).join('');
     }
+    window.moveMerge = (i, delta) => { const j = i + delta; if (j < 0 || j >= mergeState.files.length) return; [mergeState.files[i], mergeState.files[j]] = [mergeState.files[j], mergeState.files[i]]; renderMergeQueue(); };
     window.removeMerge = (i) => { mergeState.files.splice(i, 1); renderMergeQueue(); };
-
-    async function addMergeFiles(files) {
+    wirePicker('mergeDropZone', 'mergeSelectBtn', 'mergeFileInput', async (files) => {
       if (!window.PDFLib) return;
-      for (const file of files.filter((f) => f.type === 'application/pdf')) {
-        const bytes = await file.arrayBuffer();
-        const pdf = await PDFLib.PDFDocument.load(bytes);
-        mergeState.files.push({ file, bytes, pages: pdf.getPageCount() });
-      }
+      for (const file of files.filter((f) => f.type === 'application/pdf')) { const bytes = await file.arrayBuffer(); const pdf = await PDFLib.PDFDocument.load(bytes); mergeState.files.push({ file, bytes, pages: pdf.getPageCount() }); }
       renderMergeQueue();
-    }
-    wirePicker('mergeDropZone', 'mergeSelectBtn', 'mergeFileInput', addMergeFiles);
+    });
+    document.getElementById('mergeSortBtn')?.addEventListener('click', () => { mergeState.files.sort((a, b) => mergeState.sortAsc ? a.file.name.localeCompare(b.file.name) : b.file.name.localeCompare(a.file.name)); mergeState.sortAsc = !mergeState.sortAsc; renderMergeQueue(); });
     document.getElementById('mergeAddMoreBtn')?.addEventListener('click', () => document.getElementById('mergeFileInput')?.click());
     document.getElementById('mergeClearBtn')?.addEventListener('click', () => { mergeState.files = []; renderMergeQueue(); });
     document.getElementById('mergeExecuteBtn')?.addEventListener('click', async () => {
       if (!mergeState.files.length || !window.PDFLib) return;
       const merged = await PDFLib.PDFDocument.create();
-      for (const item of mergeState.files) {
-        const src = await PDFLib.PDFDocument.load(item.bytes);
-        const copied = await merged.copyPages(src, src.getPageIndices());
-        copied.forEach((pg) => merged.addPage(pg));
+      for (const item of mergeState.files) { const src = await PDFLib.PDFDocument.load(item.bytes); (await merged.copyPages(src, src.getPageIndices())).forEach((pg) => merged.addPage(pg)); }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await merged.save()], { type: 'application/pdf' }));
+      const name = (document.getElementById('mergeFilenameInput')?.value || 'RoyalPDF-Merged').trim(); a.download = name.endsWith('.pdf') ? name : name + '.pdf'; a.click();
+    });
+
+    // 4. SPLIT PDF
+    let splitData = null;
+    wirePicker('splitDropZone', 'splitSelectBtn', 'splitFileInput', async (files) => {
+      const file = files[0]; if (!file || !window.PDFLib) return;
+      const bytes = await file.arrayBuffer(); const pdf = await PDFLib.PDFDocument.load(bytes);
+      splitData = { name: file.name.replace(/\.pdf$/i, ''), bytes, total: pdf.getPageCount() };
+      document.getElementById('splitHeroSection').classList.add('hidden'); document.getElementById('splitWorkspace').classList.remove('hidden');
+      document.getElementById('splitFileName').textContent = file.name; document.getElementById('splitPageInfo').textContent = `${splitData.total} pages`;
+      document.getElementById('splitRangeInput').value = splitData.total > 1 ? `1-${Math.min(2, splitData.total)}` : '1';
+    });
+    document.getElementById('splitResetBtn')?.addEventListener('click', () => { splitData = null; document.getElementById('splitWorkspace').classList.add('hidden'); document.getElementById('splitHeroSection').classList.remove('hidden'); });
+    document.getElementById('splitExecuteBtn')?.addEventListener('click', async () => {
+      if (!splitData || !window.PDFLib) return;
+      const indices = parsePageList(document.getElementById('splitRangeInput').value, splitData.total); if (!indices.length) return;
+      const src = await PDFLib.PDFDocument.load(splitData.bytes); const outPdf = await PDFLib.PDFDocument.create();
+      (await outPdf.copyPages(src, indices)).forEach((p) => outPdf.addPage(p));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await outPdf.save()], { type: 'application/pdf' })); a.download = `${splitData.name}-split.pdf`; a.click();
+    });
+
+    // 5. COMPRESS PDF
+    let compressData = null;
+    wirePicker('compressDropZone', 'compressSelectBtn', 'compressFileInput', async (files) => {
+      const file = files[0]; if (!file) return;
+      compressData = { name: file.name.replace(/\.pdf$/i, ''), bytes: await file.arrayBuffer(), size: file.size };
+      document.getElementById('compressHeroSection').classList.add('hidden'); document.getElementById('compressWorkspace').classList.remove('hidden');
+      document.getElementById('compressFileName').textContent = file.name; document.getElementById('compressFileInfo').textContent = `Original size: ${(file.size / 1024).toFixed(1)} KB`;
+      document.getElementById('compressStatus').textContent = '';
+    });
+    document.getElementById('compressResetBtn')?.addEventListener('click', () => { compressData = null; document.getElementById('compressWorkspace').classList.add('hidden'); document.getElementById('compressHeroSection').classList.remove('hidden'); });
+    document.getElementById('compressExecuteBtn')?.addEventListener('click', async () => {
+      if (!compressData || !window.pdfjsLib || !window.jspdf?.jsPDF) return;
+      const quality = Number(document.getElementById('compressQualitySelect').value), status = document.getElementById('compressStatus'); status.textContent = 'Compressing pages...';
+      const pdf = await pdfjsLib.getDocument({ data: compressData.bytes.slice(0) }).promise; let doc = null;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p), vp = page.getViewport({ scale: 1.35 });
+        const canvas = document.createElement('canvas'); canvas.width = vp.width; canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', quality), orient = vp.width > vp.height ? 'landscape' : 'portrait', fmt = [vp.width * 0.264583, vp.height * 0.264583];
+        if (!doc) doc = new window.jspdf.jsPDF({ orientation: orient, unit: 'mm', format: fmt }); else doc.addPage(fmt, orient);
+        doc.addImage(dataUrl, 'JPEG', 0, 0, fmt[0], fmt[1]);
       }
-      const out = await merged.save();
-      const blob = new Blob([out], { type: 'application/pdf' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      const name = (document.getElementById('mergeFilenameInput')?.value || 'RoyalPDF-Merged').trim();
-      a.download = name.endsWith('.pdf') ? name : name + '.pdf';
-      a.click();
+      const blob = doc.output('blob'); status.textContent = `Done! New size: ${(blob.size / 1024).toFixed(1)} KB`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${compressData.name}-compressed.pdf`; a.click();
     });
   </script>
 </body>
